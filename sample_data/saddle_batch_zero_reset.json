@@ -1,0 +1,449 @@
+{
+  "trial_slug": "equine_winter_batch_psi_zero_reset_2026",
+  "description": "测压零点重设样例：PSI 读数整体平移 +0.42，envelope.zero_offset 记录零点偏移，评估器还原 KPA 坐标后排名与熔断去向须与 saddle_batch_trial.json 完全一致",
+  "pressure_unit": "PSI",
+  "zero_offset": 0.42,
+  "records": [
+    {
+      "rider_horse_id": "RH-BASE-01",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 2.6246,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 150.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-02",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 2.7406,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 151.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-03",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 2.8566,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 152.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-04",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 2.9001,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 153.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-05",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 2.9582,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 154.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-06",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.0162,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 155.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-07",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.0597,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 156.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-08",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.1177,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 157.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-09",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.1757,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 158.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-10",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.2192,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 159.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-11",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.2772,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 160.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-12",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.3353,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 161.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-13",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 3.1467,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 162.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-BASE-14",
+      "group_slug": "master_wool_flock_baseline",
+      "pressure": 2.9437,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 163.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-01",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 2.8856,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 160.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-02",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.0017,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 161.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-03",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.0887,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 162.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-04",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.1612,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 163.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-05",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.2047,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 164.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-06",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.2627,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 165.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-07",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.3208,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 166.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-08",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.3788,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 167.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-09",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.4368,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 168.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-10",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.4803,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 160.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-11",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.5383,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 161.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-12",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.5963,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 162.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-13",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.6398,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 163.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HYBRID-14",
+      "group_slug": "memory_wool_hybrid",
+      "pressure": 3.4658,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 164.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R01",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 4.5391,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 163.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R02",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 4.3215,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 164.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R03",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.4795,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 165.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R04",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 4.3505,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 166.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R05",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.7116,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 167.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R06",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.7841,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 168.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R07",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.5811,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 169.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R08",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.6101,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 170.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R09",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.407,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 171.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-CARB-R10",
+      "group_slug": "carbon_flex_tree",
+      "pressure": 2.523,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 172.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWSOFT-01",
+      "group_slug": "high_wither_soft_pad",
+      "pressure": 3.1032,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 170.2,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWSOFT-02",
+      "group_slug": "high_wither_soft_pad",
+      "pressure": 3.2337,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 172.6,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWSOFT-03",
+      "group_slug": "high_wither_soft_pad",
+      "pressure": 3.3353,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 169.8,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWSOFT-04",
+      "group_slug": "high_wither_soft_pad",
+      "pressure": 3.4078,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 174.1,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWSOFT-05",
+      "group_slug": "high_wither_soft_pad",
+      "pressure": 3.2917,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 171.5,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWSOFT-06",
+      "group_slug": "high_wither_soft_pad",
+      "pressure": 3.4948,
+      "pressure_unit": "PSI",
+      "reworked": false,
+      "wither_height_cm": 176.3,
+      "layer_slug": "flocking_pad_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWBAD-01",
+      "group_slug": "high_wither_rigid_tree",
+      "pressure": 4.2635,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 171.4,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWBAD-02",
+      "group_slug": "high_wither_rigid_tree",
+      "pressure": 4.5101,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 175.0,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWBAD-03",
+      "group_slug": "high_wither_rigid_tree",
+      "pressure": 4.336,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 172.8,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWBAD-04",
+      "group_slug": "high_wither_rigid_tree",
+      "pressure": 4.6986,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 178.2,
+      "layer_slug": "gullet_tree_layer"
+    },
+    {
+      "rider_horse_id": "RH-HWBAD-05",
+      "group_slug": "high_wither_rigid_tree",
+      "pressure": 4.423,
+      "pressure_unit": "PSI",
+      "reworked": true,
+      "wither_height_cm": 173.6,
+      "layer_slug": "gullet_tree_layer"
+    }
+  ]
+}

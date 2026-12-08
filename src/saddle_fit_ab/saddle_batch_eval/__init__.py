@@ -1,0 +1,143 @@
+"""Unit-invariant streaming batch saddle evaluation and guarded rollback.
+
+Public entry points:
+
+- :func:`evaluate_batch` — dict-in/dict-out payload evaluator (CLI/HTTP ready).
+- :func:`run_batch_evaluation` — rich :class:`BatchTrialReport` object result.
+- :class:`SaddleBatchEvaluator` / :class:`BatchTrialRunner` — reusable engines.
+- :func:`legacy_batch_evaluate` — materializing baseline for perf comparison.
+- Unit helpers in :mod:`saddle_fit_ab.saddle_batch_eval.units`.
+"""
+
+from .contracts import (
+    BatchEvalError,
+    BatchEvalPolicy,
+    BatchRecord,
+    BatchTrialReport,
+    GroupBatchResult,
+)
+from .service import (
+    BatchEvaluationEngine,
+    BatchTrialRunner,
+    BatchTrialService,
+    SaddleBatchEvaluator,
+    SequentialEarlyStopGuard,
+    StreamingGroupAccumulator,
+    batch_assess_saddles,
+    batch_evaluate,
+    batch_evaluate_naive,
+    batch_evaluate_saddles,
+    batch_evaluate_streaming,
+    benchmark_batch_evaluation,
+    calibrate_risk,
+    compute_unbiased_variance,
+    evaluate_batch,
+    evaluate_batch_payload,
+    evaluate_group_stream,
+    evaluate_saddle_batch,
+    generate_batch_records,
+    iter_batch_records,
+    legacy_batch_evaluate,
+    measure_streaming_peak_memory,
+    run_batch_eval,
+    run_batch_evaluation,
+    run_batch_trial,
+    run_grouped_trials,
+    run_saddle_batch_eval,
+    unbiased_sample_variance,
+)
+from .statistics import (
+    StreamingMoments,
+    clopper_pearson_lower,
+    evaluate_evidence_gate,
+    normal_ppf,
+    sample_variance,
+    unbiased_variance,
+    wilson_lower_bound,
+    wilson_interval,
+)
+from .units import (
+    KPA_PER_PSI,
+    PSI_PER_KPA,
+    PSI_TO_KPA,
+    KPA_TO_PSI,
+    PressureUnit,
+    assert_variance_roundtrip,
+    convert_pressure,
+    convert_std,
+    convert_variance,
+    kpa_scale,
+    kpa_to_pressure,
+    kpa_to_psi,
+    limit_in_unit,
+    normalize_pressure_unit,
+    pressure_to_kpa,
+    psi_to_kpa,
+    variance_to_kpa,
+)
+
+
+__all__ = [
+    # contracts
+    "BatchEvalError",
+    "BatchEvalPolicy",
+    "BatchRecord",
+    "BatchTrialReport",
+    "GroupBatchResult",
+    # units
+    "PressureUnit",
+    "KPA_PER_PSI",
+    "PSI_PER_KPA",
+    "PSI_TO_KPA",
+    "KPA_TO_PSI",
+    "normalize_pressure_unit",
+    "kpa_scale",
+    "pressure_to_kpa",
+    "kpa_to_pressure",
+    "psi_to_kpa",
+    "kpa_to_psi",
+    "convert_pressure",
+    "convert_variance",
+    "convert_std",
+    "variance_to_kpa",
+    "limit_in_unit",
+    "assert_variance_roundtrip",
+    # statistics
+    "StreamingMoments",
+    "unbiased_variance",
+    "sample_variance",
+    "compute_unbiased_variance",
+    "unbiased_sample_variance",
+    "normal_ppf",
+    "wilson_lower_bound",
+    "wilson_interval",
+    "clopper_pearson_lower",
+    "evaluate_evidence_gate",
+    # service / entry points
+    "calibrate_risk",
+    "StreamingGroupAccumulator",
+    "SequentialEarlyStopGuard",
+    "SaddleBatchEvaluator",
+    "BatchEvaluationEngine",
+    "BatchTrialService",
+    "BatchTrialRunner",
+    "evaluate_batch",
+    "evaluate_batch_payload",
+    "batch_evaluate",
+    "batch_evaluate_streaming",
+    "run_batch_evaluation",
+    "run_batch_eval",
+    "run_saddle_batch_eval",
+    "batch_assess_saddles",
+    "batch_evaluate_saddles",
+    "evaluate_saddle_batch",
+    "run_batch_trial",
+    "run_grouped_trials",
+    "evaluate_group_stream",
+    "legacy_batch_evaluate",
+    "batch_evaluate_naive",
+    "generate_batch_records",
+    "iter_batch_records",
+    "measure_streaming_peak_memory",
+    "benchmark_batch_evaluation",
+]

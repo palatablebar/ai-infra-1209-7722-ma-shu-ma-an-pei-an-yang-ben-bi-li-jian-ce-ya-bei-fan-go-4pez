@@ -13,6 +13,8 @@ from saddle_fit_ab.equine_uplift_eval.service import evaluate_equine_uplift
 from saddle_fit_ab.gullet_ortho_matrix.service import GulletOrthoMatrix
 from saddle_fit_ab.pressure_rework_breaker.contracts import ReworkTelemetryRecord
 from saddle_fit_ab.pressure_rework_breaker.service import PressureReworkBreaker
+from saddle_fit_ab.saddle_batch_eval.contracts import BatchEvalPolicy
+from saddle_fit_ab.saddle_batch_eval.service import evaluate_batch
 from saddle_fit_ab.saddle_exp_registry.contracts import ManifestVersion
 from saddle_fit_ab.saddle_exp_registry.service import SaddleManifestCatalog
 from saddle_fit_ab.saddler_ab_ledger.service import SaddlerAbLedger
@@ -136,6 +138,44 @@ class SaddleOrchestrator:
             "uplift_score": uplift.serialize(),
             "catalog_degraded": self.repo.fallback_active,
         }
+
+    def run_batch_payload(self, raw_payload: dict[str, Any]) -> dict[str, Any]:
+        """Run the unit-invariant streaming saddle batch evaluation.
+
+        The batch policy is merged from the global policy file's
+        ``batch_eval`` section and any per-request ``policy``/flat overrides.
+        When ``persist_circuits`` is set, every rollback group is committed
+        through the existing version_seq CAS breaker; a persistence failure
+        for one group is recorded on that group and never aborts the trial.
+        """
+        policy = BatchEvalPolicy.from_dict(raw_payload, policy_file=self.policy)
+        report = evaluate_batch(raw_payload, policy=policy)
+        if raw_payload.get("persist_circuits"):
+            _, cfg_sha = self.ensure_live_manifest()
+            effective_sha = str(raw_payload.get("cfg_sha256") or cfg_sha)
+            for group in report.get("groups", []):
+                if not group.get("circuit_open"):
+                    continue
+                layer_slug = group.get("layer_slug") or group["group_slug"]
+                try:
+                    self.circuit_breaker.trip_group_metrics(
+                        layer_slug=str(layer_slug),
+                        arm=str(group["group_slug"]),
+                        total=int(group["n_samples"]),
+                        faults=int(group["fault_count"]),
+                        ratio=float(group["fault_rate"]),
+                        mean_kpa=float(group["mean_pressure_kpa"]),
+                        sigma_kpa=float(group["pressure_sigma_kpa"]),
+                        circuit_open=True,
+                        diag_code=str(group["diag_code"]),
+                        cfg_sha256=effective_sha,
+                    )
+                    group["persisted_circuit"] = True
+                except Exception as err:  # noqa: BLE001 - per-group isolation
+                    group["persist_error"] = f"{type(err).__name__}: {err}"
+            report["persistence_attempted"] = True
+        report["catalog_degraded"] = self.repo.fallback_active
+        return report
 
     def execute_demo_cycle(self) -> dict[str, Any]:
         root = package_root_dir()

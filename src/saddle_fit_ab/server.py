@@ -42,6 +42,7 @@ TACK_ENDPOINTS = (
     ("POST", "/tack/v2/circuit", "Evaluate withers rework circuit breaker"),
     ("POST", "/tack/v2/score", "Score calibrated equine uplift & OOD block"),
     ("POST", "/tack/v2/probe", "Evaluate skewed cohort guard metrics"),
+    ("POST", "/tack/v2/batch-eval", "Unit-invariant streaming saddle batch risk & rollback report"),
     ("GET", "/tack/v2/journal", "Fetch fitting decision journal entries"),
 )
 
@@ -166,6 +167,14 @@ def handle_tack_request(
             return HTTPStatus.OK, {
                 "ok": True,
                 "payload": summary.serialize(),
+                "meta": {"build_tag": orch.build_tag},
+            }
+
+        if http_verb == "POST" and endpoint == "/tack/v2/batch-eval":
+            batch_report = orch.run_batch_payload(data)
+            return HTTPStatus.OK, {
+                "ok": True,
+                "payload": batch_report,
                 "meta": {"build_tag": orch.build_tag},
             }
 

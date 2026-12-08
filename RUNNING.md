@@ -15,3 +15,11 @@ PYTHONPATH=src python3 -m pytest -q
 ```
 
 请优先使用仓库自带的 CLI 子命令（如 `demo`/`run`、`bench`、`fuzz`/`fault-replay`）进行终端探测、压测与对抗验证；启动服务时直接沿用 README 里的本地命令，去掉 `docker compose exec -T app`。
+
+配鞍批量评估与性能基准（PSI 单位不变性、流式内存）可直接运行：
+
+```sh
+PYTHONPATH=src python3 -m saddle_fit_ab.cli batch-eval
+PYTHONPATH=src python3 -m saddle_fit_ab.cli batch-eval --records-json sample_data/saddle_batch_zero_reset.json
+PYTHONPATH=src python3 -m saddle_fit_ab.cli bench --samples 200000 --groups 6
+```

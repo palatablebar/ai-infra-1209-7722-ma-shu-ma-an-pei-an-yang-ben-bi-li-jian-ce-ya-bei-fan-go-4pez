@@ -12,6 +12,27 @@
   "ood_energy_floor": -1.25,
   "safe_fallback_saddler": "master_wool_flock_baseline",
   "allowed_disciplines": ["DRESSAGE", "SHOW_JUMPING", "EVENTING", "ENDURANCE"],
+  "batch_eval": {
+    "default_pressure_unit": "KPA",
+    "pressure_limit_kpa": 24.5,
+    "rework_ceiling": 0.08,
+    "min_circuit_samples": 10,
+    "safe_fallback_saddler": "master_wool_flock_baseline",
+    "high_wither_cm": 168.0,
+    "high_wither_min_samples": 5,
+    "evidence_confidence": 0.95,
+    "evidence_method": "clopper_pearson",
+    "risk_weights": {
+      "rework_rate": 0.40,
+      "breach_rate": 0.30,
+      "dispersion": 0.20,
+      "peak_excess": 0.10
+    },
+    "risk_cal_temp": 1.0,
+    "risk_cal_bias": 0.0,
+    "critical_pressure_kpa": 30.0,
+    "checkpoint_every": 1
+  },
   "horse_back_baseline": {
     "wither_height_mean": 162.5,
     "wither_height_sd": 6.8,

@@ -138,3 +138,65 @@ class PressureReworkBreaker:
             self._memo_verdicts.pop(f"{layer_slug}::{arm}", None)
             return None
         return cached
+
+    def trip_group_metrics(
+        self,
+        layer_slug: str,
+        arm: str,
+        *,
+        total: int,
+        faults: int,
+        ratio: float,
+        mean_kpa: float,
+        sigma_kpa: float,
+        circuit_open: bool,
+        diag_code: str,
+        cfg_sha256: str,
+        prior_seq: int | None = None,
+        epoch_sec: int | None = None,
+    ) -> ReworkCircuitVerdict:
+        """Persist a batch-evaluation group decision via the same version_seq CAS.
+
+        The streaming batch engine aggregates O(1) moments per group and does
+        not retain raw records, so it feeds aggregated metrics here instead of
+        :meth:`inspect_and_trip`.  CAS conflicts still raise
+        :class:`StaleCircuitVersionError` (or the repo conflict) and are meant
+        to be caught at the per-group isolation boundary.
+        """
+        self.sync_cfg_sha(cfg_sha256)
+        current_state = self.repo.load_circuit(layer_slug)
+        live_seq = int(current_state["version_seq"]) if current_state is not None else 0
+        if prior_seq is not None and prior_seq != live_seq:
+            raise StaleCircuitVersionError(
+                f"Circuit {layer_slug} stale prior_seq={prior_seq}, live={live_seq}"
+            )
+        routed_saddler = self.safe_fallback_saddler if circuit_open else arm
+        next_seq = live_seq + 1
+        now_sec = int(epoch_sec if epoch_sec is not None else time.time())
+        self.repo.save_circuit_cas(
+            layer_slug=layer_slug,
+            version_seq=next_seq,
+            circuit_open=bool(circuit_open),
+            cfg_sha256=cfg_sha256,
+            fallback_saddler=routed_saddler,
+            diag_code=diag_code,
+            rework_ratio=float(ratio),
+            modified_epoch=now_sec,
+            prior_seq=live_seq,
+        )
+        verdict = ReworkCircuitVerdict(
+            layer_slug=layer_slug,
+            arm=arm,
+            version_seq=next_seq,
+            cfg_sha256=cfg_sha256,
+            observed_count=int(total),
+            breached_count=int(faults),
+            rework_ratio=round(float(ratio), 6),
+            mean_wither_kpa=round(float(mean_kpa), 6),
+            wither_kpa_sigma=round(float(sigma_kpa), 6),
+            circuit_open=bool(circuit_open),
+            routed_saddler=routed_saddler,
+            diag_code=diag_code,
+        )
+        self._memo_verdicts[f"{layer_slug}::{arm}"] = verdict
+        return verdict

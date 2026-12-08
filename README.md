@@ -14,6 +14,12 @@ PYTHONPATH=src python3 -m unittest discover -s tests -p "test_*.py" -v
 PYTHONPATH=src python3 -m saddle_fit_ab.cli demo
 PYTHONPATH=src python3 -m saddle_fit_ab.cli degraded
 
+# 配鞍批量评估（PSI/kPa 单位不变、零点平移不变的流式风险排名与熔断去向报告）
+PYTHONPATH=src python3 -m saddle_fit_ab.cli batch-eval
+PYTHONPATH=src python3 -m saddle_fit_ab.cli batch-eval --records-json sample_data/saddle_batch_zero_reset.json
+# 大批量性能/内存基准：流式单趟 vs 现版物化多趟基线（目标耗时比 ≤ 0.70，峰值内存不随样本量增长）
+PYTHONPATH=src python3 -m saddle_fit_ab.cli bench --samples 200000 --groups 6
+
 # 启动 HTTP 服务（容器外映射 20222 端口）
 PYTHONPATH=src python3 -m saddle_fit_ab.server --bind 0.0.0.0 --port 8000
 ```
@@ -36,3 +42,4 @@ curl -s http://127.0.0.1:20222/routes
 - `saddle_exp_registry`: SQLite WAL 持久化实验清单与 `cfg_sha256` 传播失效目录
 - `saddler_ab_ledger`: Kahn 拓扑环检、三维指纹记忆化缓存与配鞍分流凭证账本
 - `equine_ab_probe`: 零正样本与极度偏斜样本池安全评测（PR-AUC、MCC 与 ECE 降幅）
+- `saddle_batch_eval`: 配鞍批量评估——PSI/kPa 单位与测压零点仿射归一、Welford 单趟流式无偏方差（O(鞍型组) 内存）、无量纲风险加权与单调校准排名、全组率门控 + 高鬐甲小样本 Clopper-Pearson/Wilson 证据早停回切、组级故障隔离与带依据的批量报告（CLI `batch-eval`/`bench`，HTTP `POST /tack/v2/batch-eval`）
