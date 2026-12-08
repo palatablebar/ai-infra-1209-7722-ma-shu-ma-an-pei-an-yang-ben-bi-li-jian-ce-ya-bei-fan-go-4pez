@@ -1,0 +1,51 @@
+{
+  "manifest_slug": "equine_ortho_2026_winter",
+  "version_seq": 1,
+  "valid_from_sec": 1764547200,
+  "valid_until_sec": 1767225600,
+  "hmac_secret": "saddle_ortho_wither_key_2026",
+  "ortho_layers": [
+    {
+      "layer_slug": "gullet_tree_layer",
+      "layer_order": 1,
+      "split_weights": {"baseline": 0.5, "carbon_flex_tree": 0.5},
+      "ortho_domain": "tree_geometry"
+    },
+    {
+      "layer_slug": "flocking_pad_layer",
+      "layer_order": 2,
+      "split_weights": {"baseline": 0.55, "memory_wool_hybrid": 0.45},
+      "ortho_domain": "panel_cushion"
+    },
+    {
+      "layer_slug": "master_saddler_layer",
+      "layer_order": 3,
+      "split_weights": {"baseline": 0.6, "pressure_map_specialist": 0.4},
+      "ortho_domain": "specialist_match"
+    }
+  ],
+  "conflict_rules": [
+    {
+      "rule_slug": "HIGH_WITHER_GUARD",
+      "precedence_rank": 100,
+      "layer_slug": "gullet_tree_layer",
+      "suppressed_arms": ["carbon_flex_tree"],
+      "disciplines": ["EVENTING", "SHOW_JUMPING"],
+      "min_wither_cm": 168.0
+    },
+    {
+      "rule_slug": "NARROW_GULLET_FLOCK",
+      "precedence_rank": 85,
+      "layer_slug": "flocking_pad_layer",
+      "suppressed_arms": ["memory_wool_hybrid"],
+      "max_gullet_mm": 104.0
+    },
+    {
+      "rule_slug": "ENDURANCE_EXCLUSION",
+      "precedence_rank": 70,
+      "layer_slug": "master_saddler_layer",
+      "suppressed_arms": ["pressure_map_specialist"],
+      "disciplines": ["ENDURANCE"]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "rider_horse_id": "RH-CLUB01-A1",
+    "club_code": "EQ-BJ-03",
+    "discipline": "DRESSAGE",
+    "wither_height_cm": 164.0,
+    "shoulder_angle_deg": 45.5,
+    "gullet_width_mm": 114.0,
+    "loin_length_mm": 475.0,
+    "epoch_sec": 1765100100,
+    "raw_affinities": [0.6, 2.3, 0.2],
+    "outcome_label": 1
+  },
+  {
+    "rider_horse_id": "RH-CLUB01-A2",
+    "club_code": "EQ-SH-09",
+    "discipline": "SHOW_JUMPING",
+    "wither_height_cm": 170.5,
+    "shoulder_angle_deg": 48.0,
+    "gullet_width_mm": 109.0,
+    "loin_length_mm": 462.0,
+    "epoch_sec": 1765100200,
+    "raw_affinities": [2.1, 0.7, 0.3],
+    "outcome_label": 0
+  },
+  {
+    "rider_horse_id": "RH-CLUB02-B1",
+    "club_code": "EQ-CD-02",
+    "discipline": "EVENTING",
+    "wither_height_cm": 169.0,
+    "shoulder_angle_deg": 44.0,
+    "gullet_width_mm": 102.0,
+    "loin_length_mm": 480.0,
+    "epoch_sec": 1765100300,
+    "raw_affinities": [0.3, 2.5, 0.8],
+    "outcome_label": 1
+  },
+  {
+    "rider_horse_id": "RH-CLUB03-C4",
+    "club_code": "EQ-HZ-05",
+    "discipline": "ENDURANCE",
+    "wither_height_cm": 156.0,
+    "shoulder_angle_deg": 49.5,
+    "gullet_width_mm": 118.0,
+    "loin_length_mm": 455.0,
+    "epoch_sec": 1765100400,
+    "raw_affinities": [1.7, 1.4, -0.1],
+    "outcome_label": 1
+  },
+  {
+    "rider_horse_id": "RH-CLUB04-D2",
+    "club_code": "EQ-GZ-06",
+    "discipline": "DRESSAGE",
+    "wither_height_cm": 161.5,
+    "shoulder_angle_deg": 46.5,
+    "gullet_width_mm": 110.5,
+    "loin_length_mm": 468.0,
+    "epoch_sec": 1765100500,
+    "raw_affinities": [2.2, 0.9, 0.4],
+    "outcome_label": 0
+  },
+  {
+    "rider_horse_id": "RH-CLUB05-E7",
+    "club_code": "EQ-BJ-03",
+    "discipline": "SHOW_JUMPING",
+    "wither_height_cm": 166.0,
+    "shoulder_angle_deg": 43.0,
+    "gullet_width_mm": 103.0,
+    "loin_length_mm": 490.0,
+    "epoch_sec": 1765100600,
+    "raw_affinities": [0.4, 2.0, 0.5],
+    "outcome_label": 1
+  }
+]

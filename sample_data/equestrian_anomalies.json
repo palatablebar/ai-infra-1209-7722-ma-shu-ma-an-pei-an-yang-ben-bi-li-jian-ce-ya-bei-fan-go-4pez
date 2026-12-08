@@ -1,0 +1,38 @@
+[
+  {
+    "rider_horse_id": "RH-ANOM-901",
+    "club_code": "EQ-OUTLIER-1",
+    "discipline": "DRESSAGE",
+    "wither_height_cm": 98.0,
+    "shoulder_angle_deg": 21.0,
+    "gullet_width_mm": 62.0,
+    "loin_length_mm": 310.0,
+    "epoch_sec": 1765101000,
+    "raw_affinities": [495.0, -495.0, 110.0],
+    "outcome_label": 0
+  },
+  {
+    "rider_horse_id": "RH-ANOM-902",
+    "club_code": "EQ-OUTLIER-2",
+    "discipline": "EVENTING",
+    "wither_height_cm": 205.0,
+    "shoulder_angle_deg": 69.0,
+    "gullet_width_mm": 165.0,
+    "loin_length_mm": 640.0,
+    "epoch_sec": 1765101100,
+    "raw_affinities": [-500.0, -497.0, -499.0],
+    "outcome_label": 0
+  },
+  {
+    "rider_horse_id": "RH-ANOM-903",
+    "club_code": "EQ-ZERO-VAR",
+    "discipline": "SHOW_JUMPING",
+    "wither_height_cm": 163.0,
+    "shoulder_angle_deg": 46.0,
+    "gullet_width_mm": 112.0,
+    "loin_length_mm": 470.0,
+    "epoch_sec": 1765101200,
+    "raw_affinities": [11.0, -7.0, -9.0],
+    "outcome_label": 0
+  }
+]

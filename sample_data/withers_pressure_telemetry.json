@@ -1,0 +1,29 @@
+{
+  "layer_counts": {
+    "baseline": 495,
+    "carbon_flex_tree": 505
+  },
+  "target_weights": {
+    "baseline": 0.5,
+    "carbon_flex_tree": 0.5
+  },
+  "high_offset_kpa_stream": [
+    100000.012, 100000.015, 100000.011, 100000.014, 100000.013,
+    100000.016, 100000.011, 100000.012, 100000.015, 100000.014
+  ],
+  "flat_pressure_stream": [
+    18.5, 18.5, 18.5, 18.5, 18.5, 18.5
+  ],
+  "rework_events": [
+    {"rider_horse_id": "RH-R01", "arm": "carbon_flex_tree", "peak_wither_kpa": 28.4, "reworked": true},
+    {"rider_horse_id": "RH-R02", "arm": "carbon_flex_tree", "peak_wither_kpa": 26.9, "reworked": true},
+    {"rider_horse_id": "RH-R03", "arm": "carbon_flex_tree", "peak_wither_kpa": 14.2, "reworked": false},
+    {"rider_horse_id": "RH-R04", "arm": "carbon_flex_tree", "peak_wither_kpa": 27.1, "reworked": true},
+    {"rider_horse_id": "RH-R05", "arm": "carbon_flex_tree", "peak_wither_kpa": 15.8, "reworked": false},
+    {"rider_horse_id": "RH-R06", "arm": "carbon_flex_tree", "peak_wither_kpa": 16.3, "reworked": false},
+    {"rider_horse_id": "RH-R07", "arm": "carbon_flex_tree", "peak_wither_kpa": 14.9, "reworked": false},
+    {"rider_horse_id": "RH-R08", "arm": "carbon_flex_tree", "peak_wither_kpa": 15.1, "reworked": false},
+    {"rider_horse_id": "RH-R09", "arm": "carbon_flex_tree", "peak_wither_kpa": 13.7, "reworked": false},
+    {"rider_horse_id": "RH-R10", "arm": "carbon_flex_tree", "peak_wither_kpa": 14.5, "reworked": false}
+  ]
+}

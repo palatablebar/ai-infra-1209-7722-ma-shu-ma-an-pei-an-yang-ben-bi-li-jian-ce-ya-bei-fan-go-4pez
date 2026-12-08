@@ -1,0 +1,16 @@
+services:
+  saddle-fit-ab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "20222:8000"
+    environment:
+      SADDLE_FIT_CATALOG_DB: /tmp/saddle_fit_ab.sqlite
+      SADDLE_FIT_POLICY: /app/configs/equine_policy.json
+      SADDLE_FIT_SEED: /app/configs/equine_seed.json
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3

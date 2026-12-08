@@ -1,0 +1,25 @@
+{
+  "policy_slug": "equine_tack_v2",
+  "build_tag": "2.1.0",
+  "slot_modulus": 10000,
+  "watchdog_alpha": 0.001,
+  "moment_eps": 1e-9,
+  "peak_wither_kpa_limit": 24.5,
+  "rework_rate_ceiling": 0.08,
+  "min_circuit_sample_size": 10,
+  "calibration_temp": 1.6,
+  "ood_distance_cap": 3.1,
+  "ood_energy_floor": -1.25,
+  "safe_fallback_saddler": "master_wool_flock_baseline",
+  "allowed_disciplines": ["DRESSAGE", "SHOW_JUMPING", "EVENTING", "ENDURANCE"],
+  "horse_back_baseline": {
+    "wither_height_mean": 162.5,
+    "wither_height_sd": 6.8,
+    "shoulder_angle_mean": 46.0,
+    "shoulder_angle_sd": 4.2,
+    "gullet_width_mean": 112.0,
+    "gullet_width_sd": 9.5,
+    "loin_length_mean": 470.0,
+    "loin_length_sd": 28.0
+  }
+}
